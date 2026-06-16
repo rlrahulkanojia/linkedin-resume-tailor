@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "LinkedIn Resume Tailor",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Detects an open LinkedIn job, reads the description, and tailors your base resume (LaTeX) to it using your own instructions.",
-  "permissions": ["storage", "sidePanel", "activeTab", "scripting"],
+  "permissions": ["storage", "sidePanel", "activeTab"],
   "host_permissions": [
     "https://www.linkedin.com/*",
     "https://api.openai.com/*",
