@@ -83,7 +83,7 @@ export default function Hero() {
                   chrome-extension://resume-tailor
                 </div>
               </div>
-              <img src="/screenshots/a.png" alt="Extension screenshot" className="w-full block" />
+              <img src="/screenshots/a.png" alt="LinkedIn Resume Tailor Chrome extension tailoring a LaTeX resume to a LinkedIn job posting" width="1280" height="800" fetchpriority="high" className="w-full block" />
             </div>
           </motion.div>
 

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /assets/
+
+# JS/CSS under /assets/ must stay crawlable so Google can render this SPA.
 
 Sitemap: https://www.linkedresumetailor.com/sitemap.xml

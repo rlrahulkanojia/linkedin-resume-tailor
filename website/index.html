@@ -5,29 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta -->
-    <title>LinkedIn Resume Tailor — AI-Powered Chrome Extension</title>
-    <meta name="description" content="Chrome extension that detects LinkedIn jobs, extracts the full job description, and tailors your LaTeX resume with your own LLM. Privacy-first — everything stays on your machine." />
-    <meta name="keywords" content="LinkedIn, resume, tailor, LaTeX, Chrome extension, AI, LLM, job application, resume builder, career, OpenAI, privacy" />
+    <title>LinkedIn Resume Tailor — Tailor Your Resume to Any Job with AI</title>
+    <meta name="description" content="Free Chrome extension that reads any LinkedIn job and rewrites your LaTeX resume to match — using your own LLM key. Streaming output, live PDF preview, and 100% local: nothing ever leaves your browser." />
+    <meta name="keywords" content="LinkedIn resume tailor, AI resume builder, tailor resume to job description, LaTeX resume, Chrome extension, resume optimizer, ATS resume, job application, bring your own LLM, OpenAI resume, privacy-first resume tool" />
     <meta name="author" content="Rahul Kanojia" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="application-name" content="LinkedIn Resume Tailor" />
     <link rel="canonical" href="https://www.linkedresumetailor.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.linkedresumetailor.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.linkedresumetailor.com/" />
+
+    <!-- Performance: preconnect + LCP hero image -->
+    <link rel="preload" as="image" href="/screenshots/a.png" fetchpriority="high" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.linkedresumetailor.com/" />
-    <meta property="og:title" content="LinkedIn Resume Tailor — AI-Powered Chrome Extension" />
-    <meta property="og:description" content="Detects LinkedIn jobs, extracts the full JD, and tailors your LaTeX resume with your own LLM. Everything stays local — BYO API key." />
+    <meta property="og:title" content="LinkedIn Resume Tailor — Tailor Your Resume to Any Job with AI" />
+    <meta property="og:description" content="Free Chrome extension that reads any LinkedIn job and rewrites your LaTeX resume to match — using your own LLM key. Streaming output, live PDF preview, 100% local." />
     <meta property="og:image" content="https://www.linkedresumetailor.com/screenshots/marquee.png" />
     <meta property="og:image:width" content="1400" />
     <meta property="og:image:height" content="560" />
+    <meta property="og:image:alt" content="LinkedIn Resume Tailor tailoring a LaTeX resume to a LinkedIn job posting" />
     <meta property="og:site_name" content="LinkedIn Resume Tailor" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="LinkedIn Resume Tailor — AI-Powered Chrome Extension" />
-    <meta name="twitter:description" content="Detects LinkedIn jobs, extracts the full JD, and tailors your LaTeX resume with your own LLM. Everything stays local." />
+    <meta name="twitter:title" content="LinkedIn Resume Tailor — Tailor Your Resume to Any Job with AI" />
+    <meta name="twitter:description" content="Free Chrome extension that rewrites your LaTeX resume to match any LinkedIn job — your own LLM key, streaming output, live PDF, 100% local." />
     <meta name="twitter:image" content="https://www.linkedresumetailor.com/screenshots/marquee.png" />
+    <meta name="twitter:image:alt" content="LinkedIn Resume Tailor tailoring a LaTeX resume to a LinkedIn job posting" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="128x128" href="/favicon.png" />
@@ -47,31 +56,107 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "LinkedIn Resume Tailor",
-      "description": "Chrome extension that detects LinkedIn jobs, extracts the full job description, and tailors your LaTeX resume with your own LLM. Privacy-first — everything stays on your machine.",
-      "url": "https://www.linkedresumetailor.com",
-      "applicationCategory": "BrowserApplication",
-      "operatingSystem": "Chrome, Edge, Brave",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Rahul Kanojia",
-        "url": "https://github.com/rlrahulkanojia"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1",
-        "bestRating": "5"
-      },
-      "screenshot": "https://www.linkedresumetailor.com/screenshots/a.png",
-      "softwareVersion": "1.0.0",
-      "browserRequirements": "Requires Chromium-based browser (Chrome, Edge, Brave)"
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.linkedresumetailor.com/#software",
+          "name": "LinkedIn Resume Tailor",
+          "description": "Free Chrome extension that reads any LinkedIn job posting and rewrites your LaTeX resume to match, using your own LLM API key. Streaming generation, live PDF preview, and fully local — no data leaves your browser.",
+          "url": "https://www.linkedresumetailor.com/",
+          "applicationCategory": "BrowserApplication",
+          "operatingSystem": "Chrome, Edge, Brave, and other Chromium browsers",
+          "softwareVersion": "1.0.2",
+          "browserRequirements": "Requires a Chromium-based browser (Chrome, Edge, Brave)",
+          "downloadUrl": "https://chromewebstore.google.com/detail/linkedin-resume-tailor/cgkhpnlmjjhmalcjhgclpilbkcidlmka",
+          "installUrl": "https://chromewebstore.google.com/detail/linkedin-resume-tailor/cgkhpnlmjjhmalcjhgclpilbkcidlmka",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Detects LinkedIn job postings and extracts the full job description",
+            "Tailors a LaTeX resume to the job with your own LLM",
+            "Real-time streaming generation",
+            "Live compiled PDF preview and one-click download",
+            "Bring your own OpenAI-compatible model and API key",
+            "100% local storage — no backend, no analytics, no tracking"
+          ],
+          "screenshot": [
+            "https://www.linkedresumetailor.com/screenshots/a.png",
+            "https://www.linkedresumetailor.com/screenshots/c.png",
+            "https://www.linkedresumetailor.com/screenshots/d.png"
+          ],
+          "author": {
+            "@type": "Person",
+            "name": "Rahul Kanojia",
+            "url": "https://github.com/rlrahulkanojia"
+          },
+          "publisher": { "@id": "https://www.linkedresumetailor.com/#person" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.linkedresumetailor.com/#website",
+          "url": "https://www.linkedresumetailor.com/",
+          "name": "LinkedIn Resume Tailor",
+          "description": "Tailor your LaTeX resume to any LinkedIn job with your own LLM — free, private, and fully local.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://www.linkedresumetailor.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.linkedresumetailor.com/#person",
+          "name": "Rahul Kanojia",
+          "url": "https://github.com/rlrahulkanojia"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.linkedresumetailor.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is LinkedIn Resume Tailor free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The extension is completely free and open source. You only pay your own LLM provider for the API calls you make — you bring your own key."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it send my resume or data to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Your resume, instructions, and API key are stored in chrome.storage.local on your device. The only network requests are ones you trigger: to the LLM endpoint you configure and to a LaTeX compiler for the PDF preview. There is no backend, no analytics, and no tracking."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which AI models does it work with?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Any OpenAI-compatible chat/completions endpoint — OpenAI, OpenRouter, Anthropic via a compatible gateway, or a self-hosted model. You choose the endpoint, model, and key."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to know LaTeX?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You provide your resume as a LaTeX source once, and the tailored output comes back as LaTeX using the same layout. You can preview and download the compiled PDF without editing anything, or tweak the LaTeX if you want."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which browsers are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Chrome, Edge, Brave, and any other Chromium-based browser that supports Chrome extensions."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
   </head>

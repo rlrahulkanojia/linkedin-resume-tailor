@@ -1,4 +1,5 @@
 import AnimatedSection from './AnimatedSection'
+import Seo from './Seo'
 
 const SECTIONS = [
   {
@@ -78,13 +79,18 @@ We have no affiliation with any of these services.`,
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-bg pt-32 pb-20">
+      <Seo
+        title="Privacy Policy — LinkedIn Resume Tailor"
+        description="LinkedIn Resume Tailor stores everything locally on your device. No backend, no analytics, no tracking — the only requests are ones you trigger to your own LLM and a LaTeX compiler."
+        path="/privacy-policy"
+      />
       <div className="max-w-[760px] mx-auto px-6">
         <AnimatedSection>
           <a href="/" className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-accent transition-colors mb-8">
             ← Back to home
           </a>
           <h1 className="text-[clamp(30px,5vw,48px)] font-extrabold tracking-tight mb-2">Privacy Policy</h1>
-          <p className="text-text-secondary text-sm mb-12">Last updated: June 2025</p>
+          <p className="text-text-secondary text-sm mb-12">Last updated: July 2026</p>
 
           <div className="glass rounded-2xl p-8 mb-8">
             <p className="text-text-secondary leading-relaxed">

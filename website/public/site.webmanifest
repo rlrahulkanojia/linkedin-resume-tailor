@@ -1,0 +1,13 @@
+{
+  "name": "LinkedIn Resume Tailor",
+  "short_name": "Resume Tailor",
+  "description": "Tailor your LaTeX resume to any LinkedIn job with your own LLM — free, private, and fully local.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3efe6",
+  "theme_color": "#f3efe6",
+  "icons": [
+    { "src": "/icon48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/favicon.png", "sizes": "128x128", "type": "image/png" }
+  ]
+}

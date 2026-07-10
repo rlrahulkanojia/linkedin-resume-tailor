@@ -1,10 +1,10 @@
 import AnimatedSection from './AnimatedSection'
 
 const ITEMS = [
-  { src: '/screenshots/b.png', alt: 'Job detection', label: 'Job detection & extraction' },
-  { src: '/screenshots/c.png', alt: 'LaTeX editor', label: 'Syntax-highlighted LaTeX editor' },
-  { src: '/screenshots/d.png', alt: 'PDF preview', label: 'Live compiled PDF preview' },
-  { src: '/screenshots/e.png', alt: 'Settings', label: 'Bring-your-own-LLM settings' },
+  { src: '/screenshots/b.png', alt: 'LinkedIn Resume Tailor detecting a job posting and extracting its description', label: 'Job detection & extraction' },
+  { src: '/screenshots/c.png', alt: 'Syntax-highlighted LaTeX resume editor inside the Chrome side panel', label: 'Syntax-highlighted LaTeX editor' },
+  { src: '/screenshots/d.png', alt: 'Live compiled PDF preview of the tailored resume', label: 'Live compiled PDF preview' },
+  { src: '/screenshots/e.png', alt: 'Bring-your-own-LLM settings with endpoint, model, and API key fields', label: 'Bring-your-own-LLM settings' },
 ]
 
 export default function Gallery() {
