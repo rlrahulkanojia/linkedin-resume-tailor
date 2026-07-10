@@ -1,14 +1,14 @@
 const ITEMS = [
-  'LaTeX-Native Pipeline', 'Voyager API Extraction', 'SSE Streaming',
-  'Live PDF Preview', 'Syntax Highlighting', 'Generation History',
-  'BYO LLM', 'Zero Analytics',
+  'LaTeX-native pipeline', 'Voyager API extraction', 'SSE streaming',
+  'Live PDF preview', 'Syntax highlighting', 'Generation history',
+  'Bring your own LLM', 'Zero analytics',
 ]
 
 export default function Marquee() {
   const doubled = [...ITEMS, ...ITEMS]
 
   return (
-    <section className="bg-bg-2 py-5 overflow-hidden border-b border-[rgba(255,255,255,0.04)]">
+    <section className="bg-bg-2 py-5 overflow-hidden border-y border-border">
       <div className="overflow-hidden">
         <div className="flex items-center gap-7 whitespace-nowrap animate-marquee w-max">
           {doubled.map((item, i) => (

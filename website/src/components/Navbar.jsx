@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
+import { STORE_URL, GITHUB_URL } from '../constants'
 
 const GitHubIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -12,9 +13,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[rgba(5,7,9,0.7)] backdrop-blur-xl border-b border-[rgba(255,255,255,0.05)]">
-      <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2.5 font-bold text-[15px]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[rgba(243,239,230,0.8)] backdrop-blur-xl border-b border-border">
+      <div className="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#" className="flex items-center gap-2.5 font-bold text-[15px] tracking-tight">
           <img src="/icon48.png" alt="Logo" className="w-[30px] h-[30px] rounded-lg" />
           <span>Resume Tailor</span>
         </a>
@@ -25,11 +26,11 @@ export default function Navbar() {
           <a href="#how-it-works" className="text-text-secondary hover:text-text-primary transition-colors">How It Works</a>
           <a href="#gallery" className="text-text-secondary hover:text-text-primary transition-colors">Gallery</a>
           <a href="#privacy" className="text-text-secondary hover:text-text-primary transition-colors">Privacy</a>
-          <a href="https://github.com/rlrahulkanojia/linkedin-resume-tailor" target="_blank" rel="noopener" className="text-text-secondary hover:text-text-primary transition-colors" title="GitHub">
+          <a href={GITHUB_URL} target="_blank" rel="noopener" className="text-text-secondary hover:text-text-primary transition-colors" title="GitHub">
             <GitHubIcon />
           </a>
-          <a href="#install" className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-accent text-white text-[13px] font-semibold border border-accent shadow-[0_2px_20px_rgba(91,156,255,0.2)] hover:bg-accent-dark hover:shadow-[0_4px_30px_rgba(91,156,255,0.35)] transition-all hover:-translate-y-0.5">
-            Install Free <ChevronRight size={14} />
+          <a href={STORE_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-ink text-[#f8f6f0] text-[13px] font-semibold hover:bg-[#000] transition-all hover:-translate-y-0.5">
+            Add to Chrome <ArrowRight size={14} />
           </a>
         </div>
 
@@ -46,17 +47,17 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden bg-[rgba(5,7,9,0.95)] backdrop-blur-xl border-b border-border px-6 py-6 flex flex-col gap-5"
+            className="md:hidden bg-[rgba(243,239,230,0.98)] backdrop-blur-xl border-b border-border px-6 py-6 flex flex-col gap-5"
           >
             <a href="#features" className="text-text-secondary hover:text-text-primary" onClick={() => setOpen(false)}>Features</a>
             <a href="#how-it-works" className="text-text-secondary hover:text-text-primary" onClick={() => setOpen(false)}>How It Works</a>
             <a href="#gallery" className="text-text-secondary hover:text-text-primary" onClick={() => setOpen(false)}>Gallery</a>
             <a href="#privacy" className="text-text-secondary hover:text-text-primary" onClick={() => setOpen(false)}>Privacy</a>
-            <a href="https://github.com/rlrahulkanojia/linkedin-resume-tailor" target="_blank" rel="noopener" className="flex items-center gap-2 text-text-secondary hover:text-text-primary" onClick={() => setOpen(false)}>
+            <a href={GITHUB_URL} target="_blank" rel="noopener" className="flex items-center gap-2 text-text-secondary hover:text-text-primary" onClick={() => setOpen(false)}>
               <GitHubIcon size={18} /> GitHub
             </a>
-            <a href="#install" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent text-white font-semibold" onClick={() => setOpen(false)}>
-              Install Free <ChevronRight size={14} />
+            <a href={STORE_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink text-[#f8f6f0] font-semibold" onClick={() => setOpen(false)}>
+              Add to Chrome <ArrowRight size={14} />
             </a>
           </motion.div>
         )}
