@@ -1,4 +1,4 @@
-import { STORE_URL, GITHUB_URL } from '../constants'
+import { STORE_URL, GITHUB_URL, PRODUCT_HUNT_URL } from '../constants'
 
 export default function Footer() {
   return (
@@ -10,6 +10,7 @@ export default function Footer() {
         </div>
         <div className="flex gap-7 text-[13px]">
           <a href={STORE_URL} target="_blank" rel="noopener" className="text-text-muted hover:text-text-primary transition-colors">Chrome Web Store</a>
+          <a href={PRODUCT_HUNT_URL} target="_blank" rel="noopener" className="text-text-muted hover:text-text-primary transition-colors">Product Hunt</a>
           <a href={GITHUB_URL} target="_blank" rel="noopener" className="text-text-muted hover:text-text-primary transition-colors">GitHub</a>
           <a href="/privacy-policy" className="text-text-muted hover:text-text-primary transition-colors">Privacy Policy</a>
           <a href="#features" className="text-text-muted hover:text-text-primary transition-colors">Features</a>

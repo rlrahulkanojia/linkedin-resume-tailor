@@ -6,6 +6,7 @@ import Stats from './components/Stats'
 import Features from './components/Features'
 import HowItWorks from './components/HowItWorks'
 import Gallery from './components/Gallery'
+import ProductHunt from './components/ProductHunt'
 import Faq from './components/Faq'
 import Privacy from './components/Privacy'
 import CTA from './components/CTA'
@@ -27,6 +28,7 @@ export default function App() {
         <Features />
         <HowItWorks />
         <Gallery />
+        <ProductHunt />
         <Faq />
         <Privacy />
         <CTA />

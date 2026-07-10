@@ -6,3 +6,4 @@ node_modules/
 # Stray root lock file — the root package has no dependencies.
 # (website/package-lock.json is tracked and intentional.)
 /package-lock.json
+.vercel
