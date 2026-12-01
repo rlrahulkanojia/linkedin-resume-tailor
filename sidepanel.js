@@ -613,15 +613,16 @@ const cfgModel = document.getElementById("cfg-model");
 const cfgKey = document.getElementById("cfg-key");
 const cfgStatus = document.getElementById("cfg-status");
 
+const DEFAULT_PRESET = "openai";
+
 const PRESETS = {
-  blackbox:  { endpoint: "https://api.blackbox.ai/v1/chat/completions",   model: "blackboxai/anthropic/claude-sonnet-4.6" },
   openai:    { endpoint: "https://api.openai.com/v1/chat/completions",    model: "gpt-4o-mini" },
   openrouter:{ endpoint: "https://openrouter.ai/api/v1/chat/completions", model: "openai/gpt-4o-mini" },
   custom:    { endpoint: "",                                              model: "" }
 };
 
 cfgPreset.addEventListener("change", () => {
-  const p = PRESETS[cfgPreset.value];
+  const p = PRESETS[cfgPreset.value] || PRESETS[DEFAULT_PRESET];
   if (p.endpoint) cfgEndpoint.value = p.endpoint;
   if (p.model) cfgModel.value = p.model;
 });
@@ -719,7 +720,20 @@ historySelect.addEventListener("change", async () => {
 
   renderHistoryDropdown(s.resumeHistory || []);
 
-  cfgPreset.value = s.cfgPreset || "blackbox";
+  // Blackbox was the default provider in earlier versions and has been
+  // removed. Move saved Blackbox settings to the default preset and drop the
+  // saved key, so a Blackbox key is never sent to a different provider.
+  const isLegacyBlackbox =
+    s.cfgPreset === "blackbox" || /blackbox\.ai/i.test(s.cfgEndpoint || "");
+  if (isLegacyBlackbox) {
+    const d = PRESETS[DEFAULT_PRESET];
+    await store.set({ cfgPreset: DEFAULT_PRESET, cfgEndpoint: d.endpoint, cfgModel: d.model, cfgKey: "" });
+    Object.assign(s, { cfgPreset: DEFAULT_PRESET, cfgEndpoint: d.endpoint, cfgModel: d.model, cfgKey: "" });
+    cfgStatus.style.color = "var(--warn)";
+    cfgStatus.textContent = "Blackbox is no longer supported. Pick a provider and add its API key.";
+  }
+
+  cfgPreset.value = PRESETS[s.cfgPreset] ? s.cfgPreset : DEFAULT_PRESET;
   const p = PRESETS[cfgPreset.value];
   cfgEndpoint.value = s.cfgEndpoint || p.endpoint;
   cfgModel.value = s.cfgModel || p.model;

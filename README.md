@@ -6,7 +6,7 @@ description, and tailors your base resume to it with your own LLM.
 - **Detects any LinkedIn job** — inline, "promoted/external", company-website-apply.
 - **Reads the full JD** via LinkedIn's own voyager API (the same one the LinkedIn
   UI uses), with a DOM-based fallback for unauthenticated views.
-- **BYO LLM** — OpenAI-compatible Chat Completions endpoint. Defaults to Blackbox.
+- **BYO LLM** — OpenAI-compatible Chat Completions endpoint. Defaults to OpenAI.
 - **Editable resume** — markdown editor with three live previews:
   - **Rendered** (HTML, looks like a polished resume)
   - **LaTeX** (compilable `.tex` source with proper preamble)
@@ -26,7 +26,7 @@ Your API key lives in `chrome.storage.local`. No analytics, no backend.
 2. Toggle **Developer mode** on.
 3. Click **Load unpacked** and pick this folder.
 4. Pin the toolbar icon. Open the **Settings** tab in the side panel and paste
-   your LLM API key (Blackbox is preselected).
+   your LLM API key (OpenAI is preselected).
 
 ---
 
@@ -92,12 +92,12 @@ on the rendered HTML if you want browser-style typography instead.
 
 | Field      | Default                                                      |
 |------------|--------------------------------------------------------------|
-| Preset     | Blackbox                                                     |
-| Endpoint   | `https://api.blackbox.ai/v1/chat/completions`                |
-| Model      | `blackboxai/anthropic/claude-sonnet-4.6`                     |
+| Preset     | OpenAI                                                       |
+| Endpoint   | `https://api.openai.com/v1/chat/completions`                 |
+| Model      | `gpt-4o-mini`                                                |
 | API key    | (yours; stored in `chrome.storage.local` on this device)     |
 
-Other presets: OpenAI, OpenRouter, and Custom (any OpenAI-compatible endpoint).
+Other presets: OpenRouter and Custom (any OpenAI-compatible endpoint).
 The **Test connection** button sends a one-token round-trip to confirm the
 endpoint + key + model work before you waste tokens on a real generation.
 
@@ -106,7 +106,7 @@ endpoint + key + model work before you waste tokens on a real generation.
 ## Verified scenarios
 
 End-to-end smoke runs (see `/tmp/e2e_v2.py`) across the following LinkedIn
-job types, JD extracted via voyager + tailored resume generated via Blackbox:
+job types, JD extracted via voyager + tailored resume generated via the configured LLM:
 
 | Company    | Job ID       | JD chars | Resume chars |
 |------------|--------------|----------|--------------|
